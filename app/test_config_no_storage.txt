@@ -1,0 +1,5 @@
+LINE_START, BUS_LINE, Campus Connector
+ROUTE_START, East Bound
+STOP, Blegen Hall, 44.972392, -93.243774, .15
+ROUTE_END
+LINE_END

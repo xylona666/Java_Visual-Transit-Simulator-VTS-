@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title>Visual Transit Simulator Documentation</title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299">
+  <style type="text/css">
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Overview of the Visual Transit Simulator (VTS) Software</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">The Visual Transit Simulator (VTS) software is designed to simulate transit operations within the University of Minnesota campus. The software models the behavior of vehicles (buses and trains) and passengers on predefined transit lines. It operates by simulating vehicle movement along routes, allowing vehicles to pick up and drop off passengers at stops, and generating new passengers at various intervals.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Codebase Structure</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">The VTS software is divided into two primary components:</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">1. Simulator Module (Backend): This is a web server application written in Java. It handles the core logic of the simulation, including vehicle movement, passenger creation, and route management. The simulator module code can be found in the `&lt;dir&gt;/app/src/main/java/edu/umn/cs/csci3081w/project` directory. The simulator module includes both model classes (for entities like vehicles and passengers) and web server classes (for managing simulation operations).</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"><span class="Apple-converted-space">   </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">2. Visualization Module (Frontend): This is a web client application, developed using HTML and JavaScript, that displays the state of the simulation in a browser. The visualization module communicates with the simulator module using websockets. It is located in the `&lt;dir&gt;/app/src/main/webapp/web_graphics` directory.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Key Features</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">- Vehicle and Passenger Simulation: The software supports buses and trains running on routes with defined stops. The simulation updates in discrete time units, moving vehicles and managing passenger activity.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">- Configurable Routes: Transit lines and their respective stops are defined in a configuration file, `&lt;dir&gt;/app/src/main/resources/config.txt`. Each route includes a set of stops with assigned probabilities for generating passengers.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">- Multiple Vehicles: Multiple vehicles can be assigned to a line. Each vehicle tracks its own route while sharing stop relationships with other vehicles serving the same line.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">- Graphical User Interface (GUI): The visualization module provides a user-friendly interface to start, stop, and view the simulation, accessible via a web browser.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">How to Configure, Compile, and Run the Software</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">1. Configuration: Edit the configuration file `&lt;dir&gt;/app/src/main/resources/config.txt` to define transit lines, routes, stops, and vehicle generation probabilities.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"><span class="Apple-converted-space">   </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">2. Compiling the Software:<span class="Apple-converted-space"> </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1"><span class="Apple-converted-space">   </span>- Use the `./gradlew build` command from the root directory to compile the project.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"><span class="Apple-converted-space">   </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">3. Running the Software:<span class="Apple-converted-space"> </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1"><span class="Apple-converted-space">   </span>- Start the simulator module with the command `./gradlew appRun` in the root directory.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1"><span class="Apple-converted-space">   </span>- Open the visualization module by navigating to `http://localhost:7777/project/web_graphics/project.html` in a web browser.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"><span class="Apple-converted-space">   </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">4. Stopping the Simulation:<span class="Apple-converted-space"> </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1"><span class="Apple-converted-space">   </span>- To stop the simulator module, press the enter/return key in the terminal where the simulator was started.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1"><span class="Apple-converted-space">   </span>- Close the browser tab to stop the visualization module.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Generating Javadoc Documentation</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">To generate the Javadoc documentation, including this overview, run the following command from the root directory: <span class="Apple-converted-space"> </span></span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">`./gradlew javadoc` or `./gradlew clean javadoc`.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Troubleshooting</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">If issues arise when starting the simulator, such as a previous instance still running, you can terminate old instances by running the command `ps aux | grep gretty | awk '{print $2}' | xargs -L 1 kill` on Unix-based systems.</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 18.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">UML Diagrams</span></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Model UML Diagram</span></h1>
+<img src="./diagrams/UML-Model.jpg" alt="UML-Model" width="686" height="731">
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 18.0px"><span class="s1"></span><br></h1>
+<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 14.0px Times; color: #000000; -webkit-text-stroke: #000000"><span class="s1">Web Server UML Diagram</span></h1>
+<img src="./diagrams/UML-WebServer.jpg" alt="UML-WebServer" width="990" height="468">
+</body>
+</html>
