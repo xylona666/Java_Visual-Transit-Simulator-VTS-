@@ -13,13 +13,13 @@ A Java simulation of buses and trains moving around the University of Minnesota 
 - Lets the **browser control the run**: start, pause and resume go to the server as JSON commands over WebSocket, and the server streams the new state back.
 
 ## Design
-| Area | Classes | Pattern |
+| Area | Classes | Idea |
 |---|---|---|
-| Vehicles | `Vehicle` → `Bus`, `Train` | Inheritance / polymorphism |
-| Passenger creation | `PassengerFactory`, `RandomPassengerGenerator` | Factory |
-| Boarding & alighting | `PassengerLoader`, `PassengerUnloader` | Strategy |
-| Fleet | `StorageFacility` | Resource pool |
-| Server | `webserver` package | WebSocket command handlers |
+| Vehicles | `Vehicle` → `Bus`, `Train` | Shared base class, type-specific behaviour |
+| Passenger arrivals | `PassengerGenerator` → `RandomPassengerGenerator`, `PassengerFactory` | Swappable generation strategy, factory for passengers |
+| Boarding & alighting | `PassengerLoader`, `PassengerUnloader` | Kept out of `Vehicle` so each class has one job |
+| Fleet | `StorageFacility` | Caps how many buses and trains can be in service |
+| Server | `SimulatorCommand` → `StartCommand`, `PauseCommand`, `UpdateCommand`, … | Command pattern: one class per WebSocket message |
 
 UML: [model](docs/diagrams/UML-Model.jpg) · [web server](docs/diagrams/UML-WebServer.jpg)
 
