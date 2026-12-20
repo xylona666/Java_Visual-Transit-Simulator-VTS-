@@ -16,10 +16,11 @@ A Java simulation of buses and trains moving around the University of Minnesota 
 | Area | Classes | Idea |
 |---|---|---|
 | Vehicles | `Vehicle` → `Bus`, `Train` | Shared base class, type-specific behaviour |
-| Passenger arrivals | `PassengerGenerator` → `RandomPassengerGenerator`, `PassengerFactory` | Swappable generation strategy, factory for passengers |
+| Passenger arrivals | `PassengerGenerator` → `RandomPassengerGenerator` | Swappable rule for how many passengers arrive |
+| Passenger creation | `PassengerFactory` | Factory that builds each passenger |
 | Boarding & alighting | `PassengerLoader`, `PassengerUnloader` | Kept out of `Vehicle` so each class has one job |
 | Fleet | `StorageFacility` | Caps how many buses and trains can be in service |
-| Server | `SimulatorCommand` → `StartCommand`, `PauseCommand`, `UpdateCommand`, … | Command pattern: one class per WebSocket message |
+| Server | `SimulatorCommand` → `StartCommand`, `PauseCommand`, `UpdateCommand`, … | Command pattern: each WebSocket message is dispatched to a command object (`pause` and `resume` share `PauseCommand`) |
 
 UML: [model](docs/diagrams/UML-Model.jpg) · [web server](docs/diagrams/UML-WebServer.jpg)
 
@@ -30,6 +31,6 @@ Java · Gradle · WebSocket · JUnit · Checkstyle (Google style) · JavaScript/
 ```bash
 ./gradlew appRun      # starts the simulator server
 ./gradlew test        # unit tests
-./gradlew javadoc     # API docs in app/doc/
+./gradlew javadoc     # API docs in app/build/docs/javadoc/
 ```
 Then open the visualization page in a browser; it connects to the server over WebSocket.
