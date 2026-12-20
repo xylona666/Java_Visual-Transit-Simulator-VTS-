@@ -51,7 +51,7 @@ javadoc {
     doLast {
         copy {
             from "../docs/diagrams"
-            into "build/docs/javadoc"
+            into "build/docs/javadoc/diagrams"
         }
     }
 }
