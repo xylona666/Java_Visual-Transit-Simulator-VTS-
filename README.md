@@ -1,105 +1,35 @@
 # Visual Transit Simulator (VTS)
 
-## Project Overview
+A Java simulation of buses and trains moving around the University of Minnesota campus, with a browser view that updates in real time over WebSocket.
 
-The Visual Transit Simulator (VTS) is a modular, web-based transit simulation system that models vehicle and passenger movement across a real-world geographic area. In this project, I work with and extend an existing simulation framework that represents public transit behavior around the University of Minnesota campus.
+> Team project for CSCI 3081W (Program Design & Development), University of Minnesota. We extended a course-provided simulation framework with new features, refactorings and unit tests. Built with Thomas and Scarlett.
 
-The simulator focuses on modeling how vehicles operate along predefined transit lines, how passengers are generated and served at stops, and how system state evolves over discrete time steps. Through this project, I explore object-oriented design, system decomposition, and simulation-driven state management in a realistic transportation domain.
+![VTS screenshot](images/vts_iteration_1.png)
 
-Rather than treating the system as a black box, I approach VTS as an evolving software system: understanding its architecture, refactoring core abstractions, and incrementally adding new features that improve realism, extensibility, and observability.
+## What it does
+- Models **lines, routes, stops, vehicles and passengers**. Each line is an outbound route plus an inbound route; a vehicle runs at most one full loop and then leaves the simulation.
+- Advances in **discrete time steps**: each tick, vehicles move, passengers arrive at stops at random, and boarding and alighting happen.
+- Is **configured by a file** (`config.txt`): lines, stops and passenger arrival probabilities can change without touching the code.
+- Lets the **browser control the run**: start, pause and resume go to the server as JSON commands over WebSocket, and the server streams the new state back.
 
-## System Architecture
+## Design
+| Area | Classes | Pattern |
+|---|---|---|
+| Vehicles | `Vehicle` → `Bus`, `Train` | Inheritance / polymorphism |
+| Passenger creation | `PassengerFactory`, `RandomPassengerGenerator` | Factory |
+| Boarding & alighting | `PassengerLoader`, `PassengerUnloader` | Strategy |
+| Fleet | `StorageFacility` | Resource pool |
+| Server | `webserver` package | WebSocket command handlers |
 
-The VTS system is composed of two loosely coupled modules:
+UML: [model](docs/diagrams/UML-Model.jpg) · [web server](docs/diagrams/UML-WebServer.jpg)
 
-- **Simulator Module**: a Java-based backend responsible for executing the simulation logic, maintaining system state, and advancing the simulation over time.
-- **Visualization Module**: a browser-based frontend implemented in JavaScript and HTML that renders the simulation state and provides user interaction.
+## Tech stack
+Java · Gradle · WebSocket · JUnit · Checkstyle (Google style) · JavaScript/HTML
 
-The two modules communicate through WebSocket connections, allowing the simulator to push real-time updates to the visualization layer. This separation enables a clear boundary between simulation logic and presentation, making the system easier to extend and reason about.
-## Simulation Model
-
-At the core of the simulator is a set of model classes that represent real-world transit concepts, including vehicles, routes, stops, passengers, and lines.
-
-- **Vehicles** (buses and trains) operate along a transit line.
-- A **line** consists of an outbound route and an inbound route, forming a complete service loop.
-- **Routes** define ordered sequences of stops, while **stops** serve as passenger generation and service points.
-- The simulation advances in discrete time units, during which vehicles move, passengers are created probabilistically, and boarding and alighting events occur.
-
-Each vehicle maintains its own progression along a route, while stops may be shared across multiple vehicles serving the same line. Vehicles complete at most one full loop (outbound + inbound) before exiting the simulation.
-## Configuration-Driven Simulation
-
-The behavior of the simulation is driven by a configuration file, which defines transit lines, routes, stops, and passenger arrival probabilities. This design allows the simulation to be reconfigured without modifying source code, enabling experimentation with different transit layouts and demand patterns.
-
-Routes are defined in inbound–outbound pairs to ensure realistic vehicle circulation. While the terminal stops of paired routes share locations, intermediate stops may differ, reflecting asymmetric transit paths commonly seen in real-world systems.
-
-## Running the System
-
-The simulator module runs as a containerized web server, while the visualization module runs in the browser. The simulator must be started first, after which the visualization interface connects to it via WebSocket.
-
-This deployment model reflects real-world web applications, where backend services and frontend clients are developed and evolved independently.
-## Execution Workflow
-
-The system follows an event-driven execution model. When the visualization interface loads, it establishes a WebSocket connection to the simulator, triggering session initialization on the backend.
-
-User interactions—such as starting, pausing, or resuming the simulation—are sent as JSON-based commands. The simulator processes these commands, updates the simulation state, and streams updated state information back to the visualization module in real time.
-# Visual Transit Simulator (VTS)
-
-## Project Overview
-
-The Visual Transit Simulator (VTS) is a modular, web-based transit simulation system that models vehicle and passenger movement across a real-world geographic area. In this project, I work with and extend an existing simulation framework that represents public transit behavior around the University of Minnesota campus.
-
-The simulator focuses on modeling how vehicles operate along predefined transit lines, how passengers are generated and served at stops, and how system state evolves over discrete time steps. Through this project, I explore object-oriented design, system decomposition, and simulation-driven state management in a realistic transportation domain.
-
-Rather than treating the system as a black box, I approach VTS as an evolving software system: understanding its architecture, refactoring core abstractions, and incrementally adding new features that improve realism, extensibility, and observability.
-
-## System Architecture
-
-The VTS system is composed of two loosely coupled modules:
-
-- **Simulator Module**: a Java-based backend responsible for executing the simulation logic, maintaining system state, and advancing the simulation over time.
-- **Visualization Module**: a browser-based frontend implemented in JavaScript and HTML that renders the simulation state and provides user interaction.
-
-The two modules communicate through WebSocket connections, allowing the simulator to push real-time updates to the visualization layer. This separation enables a clear boundary between simulation logic and presentation, making the system easier to extend and reason about.
-## Simulation Model
-
-At the core of the simulator is a set of model classes that represent real-world transit concepts, including vehicles, routes, stops, passengers, and lines.
-
-- **Vehicles** (buses and trains) operate along a transit line.
-- A **line** consists of an outbound route and an inbound route, forming a complete service loop.
-- **Routes** define ordered sequences of stops, while **stops** serve as passenger generation and service points.
-- The simulation advances in discrete time units, during which vehicles move, passengers are created probabilistically, and boarding and alighting events occur.
-
-Each vehicle maintains its own progression along a route, while stops may be shared across multiple vehicles serving the same line. Vehicles complete at most one full loop (outbound + inbound) before exiting the simulation.
-## Configuration-Driven Simulation
-
-The behavior of the simulation is driven by a configuration file, which defines transit lines, routes, stops, and passenger arrival probabilities. This design allows the simulation to be reconfigured without modifying source code, enabling experimentation with different transit layouts and demand patterns.
-
-Routes are defined in inbound–outbound pairs to ensure realistic vehicle circulation. While the terminal stops of paired routes share locations, intermediate stops may differ, reflecting asymmetric transit paths commonly seen in real-world systems.
-
-## Running the System
-
-The simulator module runs as a containerized web server, while the visualization module runs in the browser. The simulator must be started first, after which the visualization interface connects to it via WebSocket.
-
-This deployment model reflects real-world web applications, where backend services and frontend clients are developed and evolved independently.
-## Execution Workflow
-
-The system follows an event-driven execution model. When the visualization interface loads, it establishes a WebSocket connection to the simulator, triggering session initialization on the backend.
-
-User interactions—such as starting, pausing, or resuming the simulation—are sent as JSON-based commands. The simulator processes these commands, updates the simulation state, and streams updated state information back to the visualization module in real time.
-## Running the Project
-
-The Visual Transit Simulator consists of two components that must be started in sequence: the simulator backend and the visualization frontend.
-
-### Prerequisites
-- Java (JDK 8 or later)
-- Gradle
-- A Unix-like environment (Linux or macOS)
-- A modern web browser
-
-### Step 1: Start the Simulator Module
-The simulator module runs as a containerized web server responsible for executing the simulation logic.
-
-From the root directory of the project, run:
-
+## Run it
 ```bash
-./gradlew appRun
+./gradlew appRun      # starts the simulator server
+./gradlew test        # unit tests
+./gradlew javadoc     # API docs in app/doc/
+```
+Then open the visualization page in a browser; it connects to the server over WebSocket.
