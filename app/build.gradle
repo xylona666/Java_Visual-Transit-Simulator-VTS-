@@ -47,11 +47,11 @@ checkstyle {
 
 javadoc {
     title = "Visual Transit Simulator: Project Iteration 1"
-    options.overview = "doc/overview.html"
+    options.overview = "../docs/overview.html"
     doLast {
         copy {
-            from "doc/diagrams"
-            into "build/docs/javadoc"
+            from "../docs/diagrams"
+            into "build/docs/javadoc/diagrams"
         }
     }
 }
